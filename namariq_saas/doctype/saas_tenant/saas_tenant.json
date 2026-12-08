@@ -1,0 +1,23 @@
+{
+ "doctype":"DocType","name":"SaaS Tenant","module":"Namariq SaaS","autoname":"naming_series:","naming_rule":"By Naming Series field","track_changes":1,"fields":[
+  {"fieldname":"naming_series","fieldtype":"Select","label":"Series","options":"TEN-.YYYY.-.#####","default":"TEN-.YYYY.-.#####","reqd":1},
+  {"fieldname":"tenant_name","fieldtype":"Data","label":"Customer / Tenant Name","reqd":1,"in_list_view":1},
+  {"fieldname":"customer","fieldtype":"Link","options":"Customer","label":"ERPNext Customer","reqd":1,"in_list_view":1},
+  {"fieldname":"plan","fieldtype":"Link","options":"SaaS Plan","label":"Requested Plan","reqd":1},
+  {"fieldname":"status","fieldtype":"Select","label":"Tenant Status","options":"Lead\nProvisioning\nTrial\nActive\nSuspended\nFailed\nClosed","default":"Lead","read_only":1,"in_list_view":1},
+  {"fieldname":"tenant_section","fieldtype":"Section Break","label":"Site Identity"},
+  {"fieldname":"site_hostname","fieldtype":"Data","label":"Requested Site Hostname","reqd":1,"unique":1,"description":"Hostname only (example: client-a.example.com). Provisioning must be completed by an authorized platform operator."},
+  {"fieldname":"custom_domain","fieldtype":"Data","label":"Customer Domain (optional)"},
+  {"fieldname":"site_version","fieldtype":"Select","label":"ERPNext Release","options":"version-15","default":"version-15","reqd":1},
+  {"fieldname":"timezone","fieldtype":"Data","label":"Site Time Zone","default":"Asia/Dubai","reqd":1},
+  {"fieldname":"contacts_section","fieldtype":"Section Break","label":"Tenant Contacts"},
+  {"fieldname":"administrator_name","fieldtype":"Data","label":"Tenant Administrator Name","reqd":1},
+  {"fieldname":"administrator_email","fieldtype":"Data","label":"Tenant Administrator Email","options":"Email","reqd":1},
+  {"fieldname":"billing_email","fieldtype":"Data","label":"Billing Email","options":"Email"},
+  {"fieldname":"notes","fieldtype":"Small Text","label":"Internal Notes"}
+ ],"permissions":[
+  {"role":"SaaS Manager","read":1,"write":1,"create":1},
+  {"role":"SaaS Operator","read":1,"write":1,"create":1},
+  {"role":"SaaS Billing Manager","read":1}
+ ],"allow_rename":0,"sort_field":"modified","sort_order":"DESC"
+}

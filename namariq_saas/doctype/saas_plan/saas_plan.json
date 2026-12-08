@@ -1,0 +1,21 @@
+{
+ "doctype":"DocType","name":"SaaS Plan","module":"Namariq SaaS","autoname":"naming_series:","naming_rule":"By Naming Series field","track_changes":1,"fields":[
+  {"fieldname":"naming_series","fieldtype":"Select","label":"Series","options":"PLAN-.#####","default":"PLAN-.#####","reqd":1},
+  {"fieldname":"plan_name","fieldtype":"Data","label":"Plan Name","reqd":1,"in_list_view":1},
+  {"fieldname":"plan_code","fieldtype":"Data","label":"Plan Code","reqd":1,"unique":1},
+  {"fieldname":"enabled","fieldtype":"Check","label":"Available for New Subscriptions","default":1,"in_list_view":1},
+  {"fieldname":"pricing_section","fieldtype":"Section Break","label":"Pricing"},
+  {"fieldname":"currency","fieldtype":"Link","options":"Currency","label":"Currency","reqd":1},
+  {"fieldname":"billing_interval","fieldtype":"Select","label":"Billing Interval","options":"Monthly\nAnnual","default":"Monthly","reqd":1},
+  {"fieldname":"recurring_fee","fieldtype":"Currency","label":"Fee per Billing Interval","options":"currency","reqd":1},
+  {"fieldname":"limits_section","fieldtype":"Section Break","label":"Plan Limits"},
+  {"fieldname":"max_users","fieldtype":"Int","label":"Maximum Users","default":5},
+  {"fieldname":"max_storage_gb","fieldtype":"Int","label":"Storage Limit (GB)","default":10},
+  {"fieldname":"included_apps","fieldtype":"Small Text","label":"Included Apps (one app name per line)","description":"Informational plan scope. This DocType does not install apps on customer sites."},
+  {"fieldname":"description","fieldtype":"Text Editor","label":"Plan Description"}
+ ],"permissions":[
+  {"role":"SaaS Manager","read":1,"write":1,"create":1},
+  {"role":"SaaS Operator","read":1},
+  {"role":"SaaS Billing Manager","read":1,"write":1,"create":1}
+ ],"allow_rename":1,"sort_field":"modified","sort_order":"DESC"
+}

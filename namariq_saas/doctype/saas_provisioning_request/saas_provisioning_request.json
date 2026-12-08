@@ -1,0 +1,24 @@
+{
+ "doctype":"DocType","name":"SaaS Provisioning Request","module":"Namariq SaaS","autoname":"naming_series:","naming_rule":"By Naming Series field","track_changes":1,"fields":[
+  {"fieldname":"naming_series","fieldtype":"Select","label":"Series","options":"PROV-.YYYY.-.#####","default":"PROV-.YYYY.-.#####","reqd":1},
+  {"fieldname":"tenant","fieldtype":"Link","options":"SaaS Tenant","label":"Tenant","reqd":1,"in_list_view":1},
+  {"fieldname":"operation","fieldtype":"Select","label":"Requested Operation","options":"Provision Site\nActivate Site\nSuspend Site\nReactivate Site\nBackup Site\nRestore Site\nUpgrade Site\nDecommission Site","reqd":1,"in_list_view":1},
+  {"fieldname":"status","fieldtype":"Select","label":"Request Status","options":"Draft\nRequested\nApproved\nRejected\nIn Progress\nCompleted\nFailed\nCancelled","default":"Draft","read_only":1,"in_list_view":1},
+  {"fieldname":"request_section","fieldtype":"Section Break","label":"Approval and Execution"},
+  {"fieldname":"requested_by","fieldtype":"Link","options":"User","label":"Requested By","default":"__user","read_only":1},
+  {"fieldname":"requested_on","fieldtype":"Datetime","label":"Requested On","read_only":1},
+  {"fieldname":"completion_reference","fieldtype":"Data","label":"External Change / Deployment Reference","description":"Required to record completion. This is a reference only; this app does not run infrastructure commands."},
+  {"fieldname":"failure_reason","fieldtype":"Small Text","label":"Failure Reason"},
+  {"fieldname":"request_notes","fieldtype":"Small Text","label":"Request Notes"},
+  {"fieldname":"column_break_notes","fieldtype":"Column Break"},
+  {"fieldname":"approved_by","fieldtype":"Link","options":"User","label":"Approved By","read_only":1},
+  {"fieldname":"approved_on","fieldtype":"Datetime","label":"Approved On","read_only":1},
+  {"fieldname":"executed_by","fieldtype":"Link","options":"User","label":"Executed By","read_only":1},
+  {"fieldname":"started_on","fieldtype":"Datetime","label":"Started On","read_only":1},
+  {"fieldname":"completed_on","fieldtype":"Datetime","label":"Completed On","read_only":1}
+ ],"permissions":[
+  {"role":"SaaS Manager","read":1,"write":1,"create":1},
+  {"role":"SaaS Operator","read":1,"write":1,"create":1},
+  {"role":"SaaS Billing Manager","read":1}
+ ],"allow_rename":0,"sort_field":"modified","sort_order":"DESC"
+}

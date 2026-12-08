@@ -1,0 +1,26 @@
+{
+ "doctype":"DocType","name":"SaaS Subscription","module":"Namariq SaaS","autoname":"naming_series:","naming_rule":"By Naming Series field","track_changes":1,"fields":[
+  {"fieldname":"naming_series","fieldtype":"Select","label":"Series","options":"SUB-.YYYY.-.#####","default":"SUB-.YYYY.-.#####","reqd":1},
+  {"fieldname":"tenant","fieldtype":"Link","options":"SaaS Tenant","label":"Tenant","reqd":1,"in_list_view":1},
+  {"fieldname":"customer","fieldtype":"Link","options":"Customer","label":"Customer","fetch_from":"tenant.customer","read_only":1},
+  {"fieldname":"plan","fieldtype":"Link","options":"SaaS Plan","label":"Plan","fetch_from":"tenant.plan","read_only":1},
+  {"fieldname":"status","fieldtype":"Select","label":"Subscription Status","options":"Pending\nTrial\nActive\nPast Due\nSuspended\nCancelled\nExpired","default":"Pending","reqd":1,"in_list_view":1},
+  {"fieldname":"terms_section","fieldtype":"Section Break","label":"Commercial Terms"},
+  {"fieldname":"billing_interval","fieldtype":"Select","label":"Billing Interval","options":"Monthly\nAnnual","default":"Monthly","reqd":1},
+  {"fieldname":"billing_amount","fieldtype":"Currency","label":"Agreed Fee per Interval","options":"currency","reqd":1},
+  {"fieldname":"currency","fieldtype":"Link","options":"Currency","label":"Currency","reqd":1},
+  {"fieldname":"column_break_dates","fieldtype":"Column Break"},
+  {"fieldname":"start_date","fieldtype":"Date","label":"Start Date","reqd":1},
+  {"fieldname":"end_date","fieldtype":"Date","label":"End Date"},
+  {"fieldname":"next_invoice_date","fieldtype":"Date","label":"Next Invoice Date"},
+  {"fieldname":"grace_period_days","fieldtype":"Int","label":"Grace Period (days)","default":7},
+  {"fieldname":"billing_section","fieldtype":"Section Break","label":"ERPNext Billing Reference"},
+  {"fieldname":"last_sales_invoice","fieldtype":"Link","options":"Sales Invoice","label":"Last Sales Invoice","read_only":1},
+  {"fieldname":"external_payment_reference","fieldtype":"Data","label":"External Payment Reference"},
+  {"fieldname":"notes","fieldtype":"Small Text","label":"Internal Notes"}
+ ],"permissions":[
+  {"role":"SaaS Manager","read":1,"write":1,"create":1},
+  {"role":"SaaS Billing Manager","read":1,"write":1,"create":1},
+  {"role":"SaaS Operator","read":1}
+ ],"allow_rename":0,"sort_field":"modified","sort_order":"DESC"
+}
